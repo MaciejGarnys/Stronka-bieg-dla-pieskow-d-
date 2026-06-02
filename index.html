@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bieg Charytatywny dla Łódzkiego Schroniska</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Bieg Charytatywny dla Łódzkiego Schroniska</h1>
+      <p>Pobiegnij razem z nami — każdy krok to realna pomoc dla łódzkich psiaków. To nie tylko trasa: muzyka na punktach, strefa dla pupili, fotobudka i rodzinne animacje zamieniają to wydarzenie w prawdziwe święto dobroci. Przyjdź z najbliższymi i czworonogiem — liczy się każde dobre serce.</p>
+      <a class="btn" href="#zapisy">Zapisz się</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="o-biegu" class="section">
+      <div class="container">
+        <h2>O biegu</h2>
+        <p>Kolorowy, rodzinny event łączący sport z pomocą — krótsze i dłuższe trasy dla każdego, strefy zabaw dla psów, warsztaty adopcyjne i stoiska z lokalnymi specjałami. Wpisowe i datki trafiają bezpośrednio do schroniska, a na mecie czeka moc atrakcji i okazji, by poznać nowe historie adopcyjne.</p>
+      </div>
+    </section>
+
+    <section id="cel" class="section alt">
+      <div class="container split">
+        <div>
+          <h2>Cel wydarzenia</h2>
+          <p>Naszym celem jest połączenie sportu, pomocy i edukacji. Chcemy, by każdy uczestnik poczuł się częścią lokalnej społeczności wspierającej zwierzęta.</p>
+          <ul>
+            <li>zbiórka funduszy dla schronisk i pomoc najpilniejszym potrzebom zwierząt</li>
+            <li>promocja aktywności na świeżym powietrzu z własnym psem</li>
+            <li>edukacja o adopcji, opiece oraz odpowiedzialnym traktowaniu zwierząt</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80" alt="Biegający pies" />
+      </div>
+    </section>
+
+    <section id="trasa" class="section">
+      <div class="container">
+        <h2>Trasa</h2>
+        <p>Trasa biegu ma długość 10 km. Przewidzieliśmy stacje nawadniające, punkty fotografowania oraz miejsca do odpoczynku dla uczestników.</p>
+        <div class="boxes">
+          <div class="box">
+            <h3>Start</h3>
+            <p>Start w parku Źródliska przy wejściu głównym o godzinie 10:00.</p>
+          </div>
+          <div class="box">
+            <h3>Meta</h3>
+            <p>Meta przy Stadionie Widzewa Łódź „Serce Łodzi” z nagrodami i atrakcjami dla uczestników.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="harmonogram" class="section alt">
+      <div class="container">
+        <h2>Harmonogram wydarzenia</h2>
+        <div class="schedule-grid">
+          <div class="schedule-item">
+            <span class="time">09:00</span>
+            <h3>Rejestracja uczestników</h3>
+            <p>Odbiór pakietów startowych, numerów i opasek na rękę przy wejściu do parku Źródliska. Na miejscu czeka też punkt informacyjny oraz strefa powitalna z napojami.</p>
+          </div>
+          <div class="schedule-item">
+            <span class="time">10:00</span>
+            <h3>Start biegu</h3>
+            <p>Rozpoczęcie biegu na wspólnej linii startu w parku Źródliska, z krótką rozgrzewką prowadzoną przez instruktora.</p>
+          </div>
+          <div class="schedule-item">
+            <span class="time">11:15</span>
+            <h3>Meta i integracja</h3>
+            <p>Uczestnicy kończą bieg przy Stadionie Widzewa Łódź „Serce Łodzi”, gdzie czeka strefa chilloutu, napoje i zdrowe przekąski. To czas na rozmowy, relaks i pomocne informacje dla opiekunów czworonogów.</p>
+          </div>
+          <div class="schedule-item">
+            <span class="time">12:00</span>
+            <h3>Wręczenie nagród</h3>
+            <p>Oficjalne rozdanie nagród dla najszybszych biegaczy oraz wyróżnienia dla uczestników za zaangażowanie w pomoc zwierzętom. Podsumowanie wyników i podziękowania od organizatorów.</p>
+          </div>
+          <div class="schedule-item">
+            <span class="time">12:30</span>
+            <h3>Animacje i warsztaty</h3>
+            <p>Interaktywne warsztaty dla właścicieli psów, konkursy z nagrodami, porady behawioralne oraz spotkanie z wolontariuszami schroniska, którzy opowiedzą o adopcji i opiece nad zwierzętami.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mapa" class="section">
+      <div class="container">
+        <h2>Mapa naszego biegu</h2>
+        <div id="map" class="interactive-map"></div>
+      </div>
+    </section>
+
+    <section id="zapisy" class="section alt">
+      <div class="container">
+        <h2>Zapisy</h2>
+        <p>Wypełnij formularz i dołącz do biegu. Opłata startowa <strong>20 zł</strong> w całości zasila akcję pomocową dla schroniska.</p>
+        <form id="signupForm" novalidate>
+          <input type="hidden" id="registrationAmount" name="registrationAmount" value="20.00" />
+          <label for="name">Imię i nazwisko</label>
+          <input type="text" id="name" name="name" required />
+          <span class="field-error" id="nameError"></span>
+
+          <label for="email">Adres e-mail</label>
+          <input type="email" id="email" name="email" required />
+          <span class="field-error" id="emailError"></span>
+
+          <label for="phone">Numer kontaktowy</label>
+          <input type="tel" id="phone" name="phone" placeholder="np. +48 123 456 789" required />
+          <span class="field-error" id="phoneError"></span>
+
+          <label for="address">Adres</label>
+          <input type="text" id="address" name="address" placeholder="Ulica, numer, kod pocztowy, miasto" required />
+          <span class="field-error" id="addressError"></span>
+
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="regulations" name="regulations" required />
+              <span>Akceptuję <a href="#" id="showRegulations">regulamin</a> wydarzenia.</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="rodo" name="rodo" required />
+              <span>Wyrażam zgodę na przetwarzanie moich danych osobowych (<a href="#" id="showRodo">RODO</a>).</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="imageConsent" name="imageConsent" required />
+              <span>Wyrażam zgodę na wykorzystanie mojego <a href="#" id="showImageConsent">wizerunku</a> w materiałach promocyjnych.</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="healthStatement" name="healthStatement" required />
+              <span>Oświadczam, że biorę udział w biegu w dobrym stanie zdrowia, bez przeciwwskazań lekarskich.</span>
+            </label>
+          </div>
+          <span class="field-error" id="consentError"></span>
+
+          <div class="fee-summary">
+            <p>Podsumowanie opłaty</p>
+            <p>Opłata wpisowa: <strong>20,00 zł</strong></p>
+          </div>
+
+          <button type="submit" class="btn">Zarejestruj i przejdź do płatności</button>
+          <p id="message" class="message"></p>
+        </form>
+
+        <div class="donation-counter" id="donationCounter">
+          <p class="donation-counter-title">Dotychczas zebraliśmy</p>
+          <p class="donation-counter-value">0,00 zł</p>
+          <p class="donation-counter-subtitle">od 0 darczyńców</p>
+        </div>
+
+        <div class="donation-box">
+          <h3>Wesprzyj nas</h3>
+          <p style="color: #5f5f5f; margin-bottom: 20px;">Jeśli chciałbyś wnieść dodatkowy datek na rzecz schroniska, wypełnij poniższy formularz. Każda złota się liczy!</p>
+          <form id="donationForm" novalidate>
+            <label for="donorName">Imię (opcjonalnie)</label>
+            <input type="text" id="donorName" name="donorName" />
+            <span class="field-error" id="donorNameError"></span>
+
+            <label for="donorEmail">Adres e-mail</label>
+            <input type="email" id="donorEmail" name="donorEmail" required />
+            <span class="field-error" id="donorEmailError"></span>
+
+            <label for="amount">Kwota datku (zł)</label>
+            <input type="number" id="amount" name="amount" min="1" step="0.01" placeholder="np. 50" required />
+            <span class="field-error" id="amountError"></span>
+
+            <button type="submit" class="btn">Przekaż datek</button>
+            <p id="donationMessage" class="message"></p>
+          </form>
+        </div>
+
+        <div class="modal-backdrop" id="regulationsModal" aria-hidden="true">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="regulationsTitle">
+            <button class="modal-close" id="closeRegulations" aria-label="Zamknij regulamin">×</button>
+            <h3 id="regulationsTitle">Regulamin wydarzenia</h3>
+            <p>Uczestnik bierze udział w biegu na własną odpowiedzialność. Organizator zapewnia opiekę medyczną oraz stanowiska nawadniające.</p>
+            <p>Zabrania się startu osobom nietrzeźwym, przyjmującym leki odurzające oraz z przeciwwskazaniami zdrowotnymi. Uczestnik zobowiązuje się do przestrzegania zasad bezpieczeństwa i poleceń organizatorów.</p>
+            <p>Dane osobowe będą przetwarzane wyłącznie w celu organizacji biegu. Organizator ma prawo do zmiany trasy lub harmonogramu w przypadku nieprzewidzianych okoliczności.</p>
+          </div>
+        </div>
+
+        <div class="modal-backdrop" id="rodoModal" aria-hidden="true">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rodoTitle">
+            <button class="modal-close" id="closeRodo" aria-label="Zamknij RODO">×</button>
+            <h3 id="rodoTitle">Informacje RODO</h3>
+            <p>Dane osobowe uczestników będą przetwarzane wyłącznie w celu rejestracji na bieg oraz kontaktu organizacyjnego. Dane nie będą udostępniane podmiotom trzecim bez zgody.</p>
+            <p>Uczestnik ma prawo dostępu do swoich danych, ich poprawiania oraz usunięcia. Administratorem danych jest organizator biegu.</p>
+          </div>
+        </div>
+
+        <div class="modal-backdrop" id="imageConsentModal" aria-hidden="true">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="imageConsentTitle">
+            <button class="modal-close" id="closeImageConsent" aria-label="Zamknij zgodę na wizerunek">×</button>
+            <h3 id="imageConsentTitle">Zgoda na wykorzystanie wizerunku</h3>
+            <p>Wyrażam zgodę na wykorzystanie mojego wizerunku utrwalonego podczas wydarzenia w materiałach promocyjnych organizatora, w tym w mediach społecznościowych i na stronie internetowej.</p>
+            <p>Zgoda obejmuje zdjęcia i krótkie filmy, współtworzone wyłącznie dla celów promocji biegu i działalności charytatywnej.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="patronat" class="section alt">
+      <div class="container">
+        <h2>Patronaty i partnerzy</h2>
+        <div class="patronage-grid">
+          <div class="partner-card">
+            <div class="partner-logo">PSP</div>
+            <p>Patronat medialny: Radio Łódź</p>
+          </div>
+          <div class="partner-card">
+            <div class="partner-logo">FPP</div>
+            <p>Partner strategiczny: Fundacja Przyjaciele Psów</p>
+          </div>
+          <div class="partner-card">
+            <div class="partner-logo">SZL</div>
+            <p>Patronat honorowy: Schronisko Łódź</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="section">
+      <div class="container split">
+        <div>
+          <h2>Kontakt</h2>
+          <p>Masz pytania? Skontaktuj się z nami mailowo lub telefonicznie.</p>
+          <p>Email: <a href="mailto:kontakt@biegdlaschroniska.pl">kontakt@biegdlaschroniska.pl</a></p>
+          <p>Telefon: +48 123 456 789</p>
+        </div>
+        <div class="contact-card">
+          <h3>Organizator</h3>
+          <p>Fundacja Przyjaciele Psów</p>
+          <p>ul. Piotrkowska 123, 90-001 Łódź</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Bieg Charytatywny dla Psów. Wsparcie dla wszystkich czworonożnych bohaterów.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

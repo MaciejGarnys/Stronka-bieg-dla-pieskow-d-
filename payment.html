@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Płatność - Bieg Charytatywny dla Łódzkiego Schroniska</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .payment-container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      margin: 60px auto;
+      box-shadow: 0 18px 45px rgba(50, 50, 50, 0.08);
+    }
+    .payment-summary {
+      background: #f9f7f1;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+    .payment-summary p {
+      margin: 10px 0;
+      color: #333;
+    }
+    .payment-summary .amount {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #3d7d57;
+      margin: 15px 0;
+    }
+    .payment-methods {
+      display: grid;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .payment-method {
+      padding: 18px;
+      border: 2px solid #d9d9d9;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .payment-method:hover {
+      border-color: #3d7d57;
+      background: #f9f7f1;
+    }
+    .payment-method h4 {
+      margin: 0 0 8px 0;
+      color: #333;
+    }
+    .payment-method p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #5f5f5f;
+    }
+    .success-message {
+      display: none;
+      background: #e8f5e9;
+      border: 2px solid #3d7d57;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 30px;
+      text-align: center;
+    }
+    .success-message h3 {
+      color: #3d7d57;
+      margin-top: 0;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .back-link a {
+      color: #3d7d57;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" style="min-height: 30vh; background: linear-gradient(135deg, rgba(61,125,87,0.85), rgba(228,179,99,0.85));">
+    <div class="hero-content">
+      <h1 style="font-size: 2.5rem; margin-bottom: 0;" id="paymentTitle">Płatność</h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="payment-container">
+      <h2 id="summaryHeading">Podsumowanie Twojego datku</h2>
+      
+      <div class="payment-summary">
+        <p><strong id="paymentLabelText">Darczyńca:</strong> <span id="donorDisplayName">Anonimowo</span></p>
+        <p id="donorEmailLine" style="margin:6px 0 0 0;"><strong>E-mail:</strong> <span id="donorDisplayEmail">-</span></p>
+        <p id="donorPhoneLine" style="margin:6px 0 0 0;"><strong>Telefon:</strong> <span id="donorDisplayPhone">-</span></p>
+        <p id="donorAddressLine" style="margin:6px 0 0 0;"><strong>Adres:</strong> <span id="donorDisplayAddress">-</span></p>
+        <p style="margin-top:12px;"><strong>Kwota:</strong><br><span class="amount" id="donorDisplayAmount">0,00 zł</span></p>
+        <p id="descriptionText" style="color: #666; font-size: 0.9rem; margin-top: 15px;">Twój datek w całości zasila akcję pomocową dla Łódzkiego Schroniska dla Zwierząt.</p>
+      </div>
+
+      <h3 style="margin-top: 30px;">Wybierz sposób płatności:</h3>
+      
+      <div class="payment-methods">
+        <div class="payment-method" onclick="completePayment('card')">
+          <h4>💳 Karta kredytowa/debetowa</h4>
+          <p>Visa, Mastercard, American Express</p>
+        </div>
+        
+        <div class="payment-method" onclick="completePayment('transfer')">
+          <h4>🏦 Przelew bankowy</h4>
+          <p>Numer konta: PL 12 3456 7890 0123 4567 8901 2345</p>
+        </div>
+        
+        <div class="payment-method" onclick="completePayment('blik')">
+          <h4>📱 BLIK</h4>
+          <p>Szybka płatność kodem BLIK</p>
+        </div>
+        
+        <div class="payment-method" onclick="completePayment('paypal')">
+          <h4>🅿️ PayPal</h4>
+          <p>Bezpieczna płatność przez PayPal</p>
+        </div>
+      </div>
+
+      <div class="success-message" id="successMessage">
+        <h3>✓ Dziękujemy!</h3>
+        <p id="successText">Twój datek został przyjęty. Potwierdzenie będzie wysłane na Twój adres e-mail.</p>
+        <p>Razem z darczyńcami wspieracie psaki z Łódzkiego Schroniska!</p>
+      </div>
+
+      <div class="back-link">
+        <a id="backLink" href="index.html#donation">← Wróć do formularza datek</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Bieg Charytatywny dla Psów. Wsparcie dla wszystkich czworonożnych bohaterów.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Pobierz dane z URL
+      const params = new URLSearchParams(window.location.search);
+      const donorName = params.get("name") || "Anonimowo";
+      const amount = params.get("amount") || "0";
+      const type = params.get("type") || "donation";
+      
+      // Zmień tytuł i opis w zależności od typu płatności
+      if (type === "registration") {
+        document.getElementById("paymentTitle").textContent = "Płatność wpisowego";
+        document.getElementById("summaryHeading").textContent = "Podsumowanie Twojej opłaty wpisowej";
+        document.getElementById("paymentLabelText").textContent = "Uczestnik:";
+        document.getElementById("descriptionText").textContent = "Opłata wpisowa to opłata startowa za udział w biegu. Dziękujemy za wsparcie schroniska!";
+        document.getElementById("successText").textContent = "Twoja opłata wpisowa została przyjęta. Potwierdzenie rejestracji będzie wysłane na Twój adres e-mail.";
+        document.getElementById("backLink").href = "index.html#zapisy";
+        document.getElementById("backLink").textContent = "← Wróć do formularza rejestracji";
+      }
+      
+      const donorEmail = params.get("email") || "-";
+      const donorPhone = params.get("phone") || "-";
+      const donorAddress = params.get("address") || "-";
+
+      document.getElementById("donorDisplayName").textContent = donorName;
+      document.getElementById("donorDisplayEmail").textContent = donorEmail;
+      document.getElementById("donorDisplayPhone").textContent = donorPhone;
+      document.getElementById("donorDisplayAddress").textContent = donorAddress;
+      document.getElementById("donorDisplayAmount").textContent = parseFloat(amount).toLocaleString('pl-PL', { 
+        minimumFractionDigits: 2, 
+        maximumFractionDigits: 2 
+      }) + " zł";
+    });
+
+    function completePayment(method) {
+      const successMessage = document.getElementById("successMessage");
+      successMessage.style.display = "block";
+      
+      setTimeout(() => {
+        // Symulacja przetwarzania płatności
+        const donorName = new URLSearchParams(window.location.search).get("name") || "Anonimowo";
+        console.log("Płatność potwierdzona dla: " + donorName + " metodą: " + method);
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
